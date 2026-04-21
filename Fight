@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Fist — 16-Week Fight Camp</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#060606;
+      --iron:#0f0f0f;
+      --steel:#161616;
+      --plate:#1e1e1e;
+      --red:#b91c1c;
+      --red-hot:#dc2626;
+      --gold:#d97706;
+      --gold-light:#fbbf24;
+      --white:#f5f5f5;
+      --gray:#6b7280;
+      --green:#15803d;
+      --green-bright:#4ade80;
+      --blue:#1d4ed8;
+      --blue-bright:#60a5fa;
+      --purple:#7c3aed;
+      --purple-bright:#a78bfa;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--black);color:var(--white);font-family:"Barlow",sans-serif}
+
+    /* NAV TABS */
+    .nav{position:sticky;top:0;z-index:100;background:var(--iron);border-bottom:2px solid var(--red);display:flex;overflow-x:auto;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .tab{flex-shrink:0;padding:12px 18px;font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap}
+    .tab:hover{color:var(--white)}
+    .tab.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+
+    /* HERO */
+    .hero{background:var(--iron);padding:40px 20px 32px;text-align:center;border-bottom:3px solid var(--red);position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 50px,rgba(255,255,255,.01) 50px,rgba(255,255,255,.01) 51px)}
+    .hero-eyebrow{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--red-hot);margin-bottom:10px}
+    .hero-title{font-family:"Black Ops One",cursive;font-size:clamp(32px,7vw,58px);line-height:.95;text-shadow:3px 3px 0 var(--red);margin-bottom:8px}
+    .hero-title span{color:var(--gold-light)}
+    .hero-sub{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:24px}
+    .hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .stat-pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:8px 16px;text-align:center}
+    .stat-val{font-family:"Black Ops One",cursive;font-size:22px;color:var(--gold-light)}
+    .stat-label{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:2px}
+
+    /* PAGES */
+    .page{display:none;max-width:760px;margin:0 auto;padding:32px 16px 60px}
+    .page.active{display:block}
+
+    /* SECTION HEADER */
+    .sec-head{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .sec-label{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+    .sec-title{font-family:"Black Ops One",cursive;font-size:24px;text-shadow:2px 2px 0 rgba(185,28,28,.35)}
+
+    /* PHASE BLOCKS */
+    .phase-block{background:var(--steel);border:1px solid rgba(255,255,255,.05);border-left:4px solid var(--red);margin-bottom:14px}
+    .phase-block.p2{border-left-color:var(--gold)}
+    .phase-block.p3{border-left-color:var(--blue-bright)}
+    .phase-block.p4{border-left-color:var(--purple-bright)}
+    .phase-block.p5{border-left-color:var(--green-bright)}
+    .phase-top{padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .phase-name{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+    .phase-block.p2 .phase-name{color:var(--gold-light)}
+    .phase-block.p3 .phase-name{color:var(--blue-bright)}
+    .phase-block.p4 .phase-name{color:var(--purple-bright)}
+    .phase-block.p5 .phase-name{color:var(--green-bright)}
+    .phase-weeks{font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-align:right;flex-shrink:0}
+    .phase-weeks strong{display:block;font-size:14px;color:var(--white)}
+    .phase-body{padding:16px 20px}
+    .phase-focus{font-size:13px;color:rgba(245,245,245,.6);line-height:1.6;margin-bottom:14px;font-style:italic}
+
+    /* GRID ITEMS */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .info-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:12px 14px}
+    .info-box-label{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+    .info-box-val{font-size:13px;color:rgba(245,245,245,.85);line-height:1.6}
+    .info-box-val strong{color:var(--white)}
+
+    /* WEEKLY SCHEDULE */
+    .week-sched{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+    .week-sched th{background:var(--plate);font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding:8px 10px;text-align:left;border-bottom:2px solid var(--red)}
+    .week-sched td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(245,245,245,.8);vertical-align:top;line-height:1.5}
+    .week-sched tr:last-child td{border-bottom:none}
+    .session-tag{display:inline-block;padding:2px 7px;font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-right:4px;margin-bottom:3px}
+    .tag-strike{background:rgba(220,38,38,.2);color:#fca5a5;border:1px solid rgba(220,38,38,.3)}
+    .tag-wrestle{background:rgba(29,78,216,.2);color:#93c5fd;border:1px solid rgba(29,78,216,.3)}
+    .tag-bjj{background:rgba(124,58,237,.2);color:#c4b5fd;border:1px solid rgba(124,58,237,.3)}
+    .tag-sc{background:rgba(21,128,61,.2);color:#86efac;border:1px solid rgba(21,128,61,.3)}
+    .tag-cardio{background:rgba(217,119,6,.2);color:#fcd34d;border:1px solid rgba(217,119,6,.3)}
+    .tag-spar{background:rgba(185,28,28,.4);color:#fca5a5;border:1px solid rgba(185,28,28,.5)}
+    .tag-rest{background:rgba(107,114,128,.2);color:#9ca3af;border:1px solid rgba(107,114,128,.3)}
+    .tag-mental{background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid rgba(6,182,212,.3)}
+
+    /* (Your remaining styles for lifting/supplements/meals/protocol/social/alerts can stay as-is —
+       just make sure they also use normal quotes and var(--x) with double hyphens.) */
+
+    @media(max-width:520px){
+      .grid-2,.grid-3{grid-template-columns:1fr}
+      .phase-top{flex-direction:column}
+      .supp-card{flex-direction:column}
+      .week-sched{font-size:11px}
+      .week-sched td,.week-sched th{padding:6px 8px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Iron Fist Fight Camp 2026</div>
+    <div class="hero-title">BACK IN THE<br><span>CAGE</span></div>
+    <div class="hero-sub">16-Week Camp · 160 lbs → 135 lbs Bantamweight · August Fight</div>
+
+    <div class="hero-stats">
+      <div class="stat-pill"><div class="stat-val">16</div><div class="stat-label">Weeks</div></div>
+      <div class="stat-pill"><div class="stat-val">160</div><div class
